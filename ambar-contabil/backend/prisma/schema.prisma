@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  password_hash String
+  role          String   @default("COLABORADOR") // ADMIN, COLABORADOR
+  created_at    DateTime @default(now())
+}
+
+model Client {
+  id         String   @id @default(uuid())
+  name       String
+  document   String
+  email      String?
+  phone      String?
+  type       String
+  status     String
+  notes      String?
+  created_at DateTime @default(now())
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  name            String
+  description     String
+  benefits        String?
+  price           Float?
+  slug            String   @unique
+  seo_title       String?
+  seo_description String?
+}
+
+model Lead {
+  id         String   @id @default(uuid())
+  name       String
+  email      String
+  phone      String
+  message    String?
+  status     String   @default("NOVO") // NOVO, EM_CONTATO, CONVERTIDO
+  notes      String?
+  created_at DateTime @default(now())
+}
+
+model Post {
+  id              String   @id @default(uuid())
+  title           String
+  slug            String   @unique
+  content         String
+  author_id       String
+  published       Boolean  @default(false)
+  seo_title       String?
+  seo_description String?
+  created_at      DateTime @default(now())
+}
+
+model Settings {
+  id                     String @id @default(uuid())
+  company_name           String @default("Âmbar Contábil")
+  contact_email          String @default("contato@ambarcontabil.com.br")
+  contact_phone          String @default("")
+  homepage_hero_title    String @default("Resultados e segurança para a sua empresa")
+  homepage_hero_subtitle String @default("Contabilidade moderna e focada no seu crescimento")
+}
